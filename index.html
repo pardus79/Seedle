@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seedle – BIP39 Daily Puzzle</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Seedle</h1>
+        <div class="header-actions">
+          <button id="helpBtn" class="icon-btn" title="How to play">?</button>
+          <button id="shareBtn" class="primary">Share</button>
+        </div>
+      </header>
+
+      <main>
+        <div id="board" class="board" aria-label="Game board" role="grid"></div>
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+      </main>
+
+      <footer class="app-footer" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <span id="statusText" class="status"></span>
+        <span id="countdownText" class="status"></span>
+        <a id="lengthLink" class="status" href="#" rel="noopener noreferrer" target="_blank"></a>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="helpDialog" class="modal">
+      <h2>How to play</h2>
+      <p>Guess the BIP39 word in 6 tries. Word length changes daily. Each guess must be a valid BIP39 word of the same length. Hit Enter to submit.</p>
+      <ul>
+        <li><span style="color:#f7931a;font-weight:700;">Orange</span>: correct letter in the correct spot</li>
+        <li><span style="color:#c9b458;font-weight:700;">Yellow</span>: letter is in the word but in a different spot</li>
+        <li><span style="color:#8e8e96;font-weight:700;">Dark gray</span>: letter is not in the word</li>
+      </ul>
+      <p>
+        Reference: <a href="https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt" target="_blank" rel="noopener noreferrer">BIP39 English word list</a>
+      </p>
+      <form method="dialog">
+        <button>Close</button>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
